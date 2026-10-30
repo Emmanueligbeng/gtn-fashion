@@ -285,6 +285,24 @@ const products = [
     category: "women"
 
   },
+
+  {
+    id:35,
+    name: "Silk Adire Dress with Drawstrings ",
+    price: "250SEK",
+    image: "/images/product24.jpeg",
+    category: "women"
+
+  },
+
+   {
+    id:36,
+    name: "Kimono Jacket",
+    price: "300SEK",
+    image: "/images/product25.jpeg",
+    category: "women"
+
+  },
 ];
 
 export default products;
