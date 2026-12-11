@@ -1,76 +1,274 @@
-/* src/components/ProductCard.css - styling for product card */
+
+/* =========================================
+   GTN FASHION - PRODUCT CARD
+   Premium Dark & Gold Theme
+========================================= */
 
 .pcard {
-    background: #2d2d2d;
-    /* border: 1px solid #111; */
-    border-radius: 8px;
-    overflow: hidden;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-  }
-  
-  .pcard:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
-  }
-  
-  /* image */
-  .pcard-image {
-    width: 100%;
-    height: 320px;
-    background: #111;
-    overflow: hidden;
+  --card-bg: #111111;
+  --card-border: #292929;
+  --card-gold: #c5a46d;
+  --card-gold-hover: #dfc18b;
+  --card-text: #ffffff;
+  --card-muted: #a5a5a5;
+
+  position: relative;
+  min-width: 0;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 3px;
+  overflow: hidden;
+
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* Card hover */
+
+.pcard:hover {
+  transform: translateY(-5px);
+  border-color: rgba(197, 164, 109, 0.5);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================================
+   PRODUCT IMAGE
+========================================= */
+
+.pcard-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #191919;
+}
+
+/* Images */
+
+.pcard-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.65s ease;
+}
+
+/* Image hover zoom */
+
+.pcard:hover .pcard-image img {
+  transform: scale(1.055);
+}
+
+/* Product videos */
+
+.pcard-image video,
+.pcard-image .product-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  background: #111;
+}
+
+/* Video controls */
+
+.pcard-image video::-webkit-media-controls-panel {
+  background-image: linear-gradient(
+    transparent,
+    rgba(0, 0, 0, 0.65)
+  );
+}
+
+/* =========================================
+   PRODUCT DETAILS
+========================================= */
+
+.pcard-body {
+  padding: 18px 16px 17px;
+  background: var(--card-bg);
+}
+
+.pcard-title {
+  margin: 0 0 17px;
+  min-height: 22px;
+
+  color: var(--card-text);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+
+  transition: color 0.25s ease;
+}
+
+.pcard:hover .pcard-title {
+  color: var(--card-gold-hover);
+}
+
+/* =========================================
+   PRICE AND PURCHASE
+========================================= */
+
+.pcard-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+
+  padding-top: 14px;
+  border-top: 1px solid var(--card-border);
+}
+
+.pcard-price {
+  min-width: 0;
+  color: var(--card-gold);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  overflow-wrap: anywhere;
+}
+
+/* Purchase button */
+
+.pcard-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  flex-shrink: 0;
+  padding: 11px 15px;
+
+  background: var(--card-gold);
+  border: 1px solid var(--card-gold);
+  border-radius: 2px;
+
+  color: #080808;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-decoration: none;
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.pcard-add svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.25s ease;
+}
+
+.pcard-add:hover {
+  background: transparent;
+  color: var(--card-gold);
+  border-color: var(--card-gold);
+}
+
+.pcard-add:hover svg {
+  transform: translateX(3px);
+}
+
+.pcard-add:focus-visible {
+  outline: 2px solid var(--card-gold-hover);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .pcard-body {
+    padding: 14px 12px;
   }
 
-  .pcard video,
-  .pcard-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.6s ease;
-  }
-  .product-video {
-    max-height: 350px;
-    width: 100%;
-    border-radius: 8px;
-  }
-  
-  .pcard:hover .pcard-image img {
-    transform: scale(1.03);
-  }
-  
-  /* body */
-  .pcard-body {
-    padding: 14px;
-  }
-  
   .pcard-title {
-    margin: 0 0 8px;
-    color: #fff;
-    font-size: 16px;
+    font-size: 14px;
+    margin-bottom: 13px;
   }
-  
-  .pcard-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  
+
   .pcard-price {
-    color: white;
-    font-weight: 700;
+    font-size: 13px;
   }
-  
+
   .pcard-add {
-    background: white;
-    color: #2d2d2d;
-    border: none;
-    padding: 8px 12px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: 700;
+    padding: 10px 11px;
+    font-size: 10px;
+    gap: 5px;
   }
-  
-  .pcard-add:hover {
-    background: whitesmoke;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .pcard {
+    border-radius: 2px;
   }
-  
+
+  .pcard-body {
+    padding: 12px 9px;
+  }
+
+  .pcard-title {
+    font-size: 12px;
+    line-height: 1.45;
+    margin-bottom: 12px;
+  }
+
+  .pcard-meta {
+    padding-top: 11px;
+    gap: 5px;
+  }
+
+  .pcard-price {
+    font-size: 11px;
+  }
+
+  .pcard-add {
+    padding: 9px 8px;
+    font-size: 9px;
+    letter-spacing: 0.3px;
+    gap: 4px;
+  }
+
+  .pcard-add svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .pcard,
+  .pcard-image img,
+  .pcard-title,
+  .pcard-add,
+  .pcard-add svg {
+    transition: none;
+  }
+
+  .pcard:hover {
+    transform: none;
+  }
+
+  .pcard:hover .pcard-image img {
+    transform: none;
+  }
+}

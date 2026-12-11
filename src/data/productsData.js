@@ -303,6 +303,15 @@ const products = [
     category: "women"
 
   },
+
+  {
+    id:37,
+    name: "Men Senator wear (SIZE M-XXL)",
+    price: "300SEK (TOP) 300SEK (TROUSERS)",
+    image: "/images/product26.jpeg",
+    category: "Men"
+
+  },
 ];
 
 export default products;

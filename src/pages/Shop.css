@@ -1,100 +1,369 @@
-/* src/pages/Shop.css - Dark + Gold theme for Shop */
+
+/* =========================================
+   GTN FASHION - SHOP PAGE
+   Premium Dark & Gold Theme
+========================================= */
 
 .shop-page {
-    background: #000;
-    color: #fff;
-    padding: 60px 20px;
-    min-height: 80vh;
-    font-family: Arial, sans-serif;
-  }
-  
-  /* Header (title + controls) */
-  .shop-header {
-    max-width: 1200px;
-    margin: 0 auto 28px;
-    display: flex;
-    justify-content: space-between;
-    gap: 24px;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-  
-  .shop-title h1 {
-    color: white;
-    margin: 0 0 6px;
-    font-size: 36px;
-    letter-spacing: 1px;
-  }
-  
-  .shop-title p {
-    margin: 0;
-    color: #ccc;
-  }
-  
-  /* Controls */
-  .shop-controls {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-  }
-  
-  .search {
-    padding: 10px 12px;
-    background: #111;
-    border: 1px solid #222;
-    color: #fff;
-    outline: none;
-    border-radius: 6px;
-    min-width: 220px;
-  }
-  
-  .select {
-    padding: 10px 12px;
-    background: #111;
-    border: 1px solid #222;
-    color: #fff;
-    outline: none;
-    border-radius: 6px;
-  }
-  
-  /* Product grid */
+  --shop-bg: #080808;
+  --shop-surface: #111111;
+  --shop-border: #292929;
+  --shop-gold: #c5a46d;
+  --shop-gold-light: #dfc18b;
+  --shop-text: #ffffff;
+  --shop-muted: #a5a5a5;
+
+  min-height: 100vh;
+  padding: 0 20px 100px;
+  background: var(--shop-bg);
+  color: var(--shop-text);
+  font-family: inherit;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.shop-hero {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 95px 20px 75px;
+  text-align: center;
+  border-bottom: 1px solid var(--shop-border);
+}
+
+.shop-hero-content {
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.shop-eyebrow {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: var(--shop-gold);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+}
+
+.shop-hero h1 {
+  margin: 0 0 20px;
+  font-size: clamp(38px, 6vw, 68px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -2px;
+}
+
+.shop-hero h1 span {
+  color: var(--shop-gold);
+}
+
+.shop-hero p {
+  max-width: 560px;
+  margin: 0 auto;
+  color: var(--shop-muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   SHOP CONTAINER
+========================================= */
+
+.shop-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-top: 55px;
+}
+
+/* =========================================
+   TOOLBAR
+========================================= */
+
+.shop-toolbar {
+  margin-bottom: 35px;
+}
+
+.shop-toolbar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.shop-results {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.shop-results h2 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+}
+
+.shop-results span {
+  color: var(--shop-muted);
+  font-size: 12px;
+}
+
+.clear-filters {
+  background: transparent;
+  border: none;
+  color: var(--shop-gold);
+  font-size: 13px;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.clear-filters:hover {
+  color: var(--shop-gold-light);
+}
+
+.clear-filters span {
+  margin-left: 5px;
+  font-size: 17px;
+}
+
+/* =========================================
+   SEARCH AND FILTER CONTROLS
+========================================= */
+
+.shop-controls {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 220px 220px;
+  gap: 15px;
+}
+
+.search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  width: 19px;
+  height: 19px;
+  color: var(--shop-muted);
+  pointer-events: none;
+}
+
+.search,
+.shop-select {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  background: var(--shop-surface);
+  border: 1px solid var(--shop-border);
+  border-radius: 3px;
+  outline: none;
+  color: var(--shop-text);
+  font-family: inherit;
+  font-size: 13px;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.search {
+  padding-left: 45px;
+  padding-right: 42px;
+}
+
+.search::placeholder {
+  color: #777;
+}
+
+.search:focus,
+.shop-select:focus {
+  border-color: var(--shop-gold);
+}
+
+.shop-select {
+  cursor: pointer;
+}
+
+.shop-select option {
+  background: #111;
+  color: white;
+}
+
+.search-clear {
+  position: absolute;
+  right: 12px;
+  background: transparent;
+  border: none;
+  color: var(--shop-muted);
+  font-size: 21px;
+  cursor: pointer;
+}
+
+/* =========================================
+   PRODUCT GRID
+========================================= */
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 35px 22px;
+  align-items: start;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.no-results {
+  grid-column: 1 / -1;
+  padding: 90px 20px;
+  text-align: center;
+  border: 1px solid var(--shop-border);
+  background: var(--shop-surface);
+}
+
+.no-results-icon {
+  margin-bottom: 15px;
+  color: var(--shop-gold);
+  font-size: 45px;
+}
+
+.no-results h3 {
+  margin: 0 0 12px;
+  font-size: 23px;
+  font-weight: 500;
+}
+
+.no-results p {
+  max-width: 450px;
+  margin: 0 auto 25px;
+  color: var(--shop-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.reset-search {
+  padding: 13px 25px;
+  background: var(--shop-gold);
+  border: 1px solid var(--shop-gold);
+  color: #080808;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.reset-search:hover {
+  background: transparent;
+  color: var(--shop-gold);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1024px) {
   .product-grid {
-    max-width: 1200px;
-    margin: 24px auto 0;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr); /* 3 columns desktop */
-    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 18px;
   }
-  
-  /* No results */
-  .no-results {
-    color: #ccc;
-    text-align: center;
-    padding: 40px;
+
+  .shop-controls {
+    grid-template-columns: minmax(180px, 1fr) 190px 190px;
+  }
+}
+
+@media (max-width: 768px) {
+  .shop-hero {
+    padding: 75px 10px 55px;
+  }
+
+  .shop-container {
+    padding-top: 40px;
+  }
+
+  .shop-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .search-wrapper {
     grid-column: 1 / -1;
   }
-  
-  /* Responsive breakpoints */
-  @media (max-width: 1024px) {
-    .product-grid {
-      grid-template-columns: repeat(2, 1fr); /* tablet 2 columns */
-    }
+
+  .shop-results {
+    gap: 10px;
   }
-  
-  @media (max-width: 640px) {
-    .shop-header {
-      flex-direction: column;
-      align-items: stretch;
-      row-gap: 16px;
-    }
-  
-    .product-grid {
-      grid-template-columns: 1fr; /* mobile 1 column */
-    }
-  
-    .search {
-      min-width: auto;
-      width: 100%;
-    }
+
+  .shop-results h2 {
+    font-size: 20px;
   }
-  
+}
+
+@media (max-width: 480px) {
+  .shop-page {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+
+  .shop-hero {
+    padding: 65px 5px 45px;
+  }
+
+  .shop-eyebrow {
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
+  .shop-hero h1 {
+    font-size: 39px;
+    letter-spacing: -1.5px;
+  }
+
+  .shop-hero p {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .shop-toolbar-top {
+    align-items: flex-start;
+  }
+
+  .shop-results {
+    flex-wrap: wrap;
+    align-items: baseline;
+  }
+
+  .shop-results h2 {
+    font-size: 18px;
+  }
+
+  .shop-results span {
+    font-size: 11px;
+  }
+
+  .shop-controls {
+    gap: 10px;
+  }
+
+  .search,
+  .shop-select {
+    height: 47px;
+    font-size: 12px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 10px;
+  }
+
+  .no-results {
+    padding: 65px 15px;
+  }
+}
+
+

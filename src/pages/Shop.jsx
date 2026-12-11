@@ -1,96 +1,239 @@
-// src/pages/Shop.jsx
+
 import React, { useMemo, useState } from "react";
-import productsData from "../data/productsData"; // your product list
+import productsData from "../data/productsData";
 import ProductCard from "../components/ProductCard";
 import "./Shop.css";
 
 export default function Shop() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
-  const [sort, setSort] = useState("latest"); // latest | price-asc | price-desc
+  const [sort, setSort] = useState("latest");
 
-  // derive categories from data
+  // Generate categories dynamically
   const categories = useMemo(() => {
-    const cats = new Set(productsData.map((p) => p.category || "Uncategorized"));
-    return ["All", ...Array.from(cats)];
+    const uniqueCategories = [
+      ...new Set(
+        productsData.map((product) =>
+          product.category || "Uncategorized"
+        )
+      ),
+    ];
+
+    return ["All", ...uniqueCategories];
   }, []);
 
-  const filtered = useMemo(() => {
-    let arr = productsData.slice();
+  // Search, filter and sort products
+  const filteredProducts = useMemo(() => {
+    let result = [...productsData];
 
-    // search
-    if (query.trim()) {
-      const q = query.trim().toLowerCase();
-      arr = arr.filter(
-        (p) =>
-          (p.name || "").toLowerCase().includes(q) ||
-          (p.desc || "").toLowerCase().includes(q)
+    // Search products
+    const searchTerm = query.trim().toLowerCase();
+
+    if (searchTerm) {
+      result = result.filter((product) => {
+        const name = (product.name || "").toLowerCase();
+        const description = (product.desc || "").toLowerCase();
+        const productCategory = (product.category || "").toLowerCase();
+
+        return (
+          name.includes(searchTerm) ||
+          description.includes(searchTerm) ||
+          productCategory.includes(searchTerm)
+        );
+      });
+    }
+
+    // Filter by category
+    if (category !== "All") {
+      result = result.filter(
+        (product) =>
+          (product.category || "Uncategorized") === category
       );
     }
 
-    // category
-    if (category !== "All") {
-      arr = arr.filter((p) => (p.category || "Uncategorized") === category);
+    // Sort products
+    if (sort === "price-asc") {
+      result.sort(
+        (a, b) => Number(a.price || 0) - Number(b.price || 0)
+      );
+    } else if (sort === "price-desc") {
+      result.sort(
+        (a, b) => Number(b.price || 0) - Number(a.price || 0)
+      );
+    } else {
+      result.sort(
+        (a, b) => Number(b.id || 0) - Number(a.id || 0)
+      );
     }
 
-    // sort
-    if (sort === "price-asc") arr.sort((a, b) => (a.price || 0) - (b.price || 0));
-    else if (sort === "price-desc") arr.sort((a, b) => (b.price || 0) - (a.price || 0));
-    else arr = arr.sort((a, b) => (b.id || 0) - (a.id || 0)); // newest first (assumes id increases)
-
-    return arr;
+    return result;
   }, [query, category, sort]);
+
+  // Reset all filters
+  const clearFilters = () => {
+    setQuery("");
+    setCategory("All");
+    setSort("latest");
+  };
+
+  const hasActiveFilters =
+    query.trim() !== "" || category !== "All" || sort !== "latest";
 
   return (
     <main className="shop-page">
-      <header className="shop-header">
-        <div className="shop-title">
-          <h1>Shop</h1>
-          <p>Discover the GTN collection — timeless pieces, refined details.</p>
+
+      {/* Shop Header */}
+      <section className="shop-hero">
+        <div className="shop-hero-content">
+          <span className="shop-eyebrow">
+            THE GTN COLLECTION
+          </span>
+
+          <h1>
+            Discover Your <span>Style.</span>
+          </h1>
+
+          <p>
+            Explore thoughtfully curated African fashion.
+            Timeless pieces, beautiful details and effortless style.
+          </p>
         </div>
-
-        <div className="shop-controls">
-          <input
-            className="search"
-            placeholder="Search products..."
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            aria-label="Search products"
-          />
-
-          <select
-            className="select"
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            aria-label="Filter by category"
-          >
-            {categories.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </select>
-
-          <select
-            className="select"
-            value={sort}
-            onChange={(e) => setSort(e.target.value)}
-            aria-label="Sort products"
-          >
-            <option value="latest">Newest</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
-          </select>
-        </div>
-      </header>
-
-      <section className="product-grid">
-        {filtered.length ? (
-          filtered.map((p) => <ProductCard key={p.id} product={p} />)
-        ) : (
-          <div className="no-results">No products found.</div>
-        )}
       </section>
+
+      {/* Shop Toolbar */}
+      <section className="shop-container">
+
+        <div className="shop-toolbar">
+
+          <div className="shop-toolbar-top">
+            <div className="shop-results">
+              <h2>Our Collection</h2>
+              <span>
+                {filteredProducts.length}{" "}
+                {filteredProducts.length === 1 ? "product" : "products"}
+              </span>
+            </div>
+
+            {hasActiveFilters && (
+              <button
+                type="button"
+                className="clear-filters"
+                onClick={clearFilters}
+              >
+                Clear filters <span>×</span>
+              </button>
+            )}
+          </div>
+
+          <div className="shop-controls">
+
+            {/* Search */}
+            <div className="search-wrapper">
+              <svg
+                className="search-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="11"
+                  cy="11"
+                  r="7"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                />
+                <path
+                  d="m16 16 4 4"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                />
+              </svg>
+
+              <input
+                type="search"
+                className="search"
+                placeholder="Search the collection..."
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                aria-label="Search products"
+              />
+
+              {query && (
+                <button
+                  type="button"
+                  className="search-clear"
+                  onClick={() => setQuery("")}
+                  aria-label="Clear search"
+                >
+                  ×
+                </button>
+              )}
+            </div>
+
+            {/* Category Filter */}
+            <select
+              className="shop-select"
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              aria-label="Filter by category"
+            >
+              {categories.map((item) => (
+                <option key={item} value={item}>
+                  {item === "All" ? "All Categories" : item}
+                </option>
+              ))}
+            </select>
+
+            {/* Sorting */}
+            <select
+              className="shop-select"
+              value={sort}
+              onChange={(e) => setSort(e.target.value)}
+              aria-label="Sort products"
+            >
+              <option value="latest">Sort: Newest</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+
+          </div>
+        </div>
+
+        {/* Product Grid */}
+        <div className="product-grid">
+
+          {filteredProducts.length > 0 ? (
+            filteredProducts.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+              />
+            ))
+          ) : (
+            <div className="no-results">
+              <div className="no-results-icon">⌕</div>
+
+              <h3>No products found</h3>
+
+              <p>
+                We couldn't find any products matching your search.
+                Try another keyword or explore our collection.
+              </p>
+
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="reset-search"
+              >
+                Explore All Products
+              </button>
+            </div>
+          )}
+
+        </div>
+      </section>
+
     </main>
   );
 }
